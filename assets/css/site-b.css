@@ -422,3 +422,16 @@ a.twitter-timeline { display: inline-flex; align-items: center; min-height: 44px
 .out .more a { display: inline-flex; align-items: center; min-height: 44px; }
 /* Blog: newsletter links (replace Substack's embedded form, which fails contrast and can't be restyled) */
 .sub-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+/* Fun page (design V2, layouts/_default/fun.html): one card per side project,
+   screenshot left and text right on desktop, stacked on phones. V1 tokens only. */
+.projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.proj { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.proj-shot { margin: 0; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--paper); }
+.proj-shot img { display: block; width: 100%; height: auto; }
+.proj h2 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; }
+.card.proj p { margin: 0 0 10px; font-size: 17px; }
+.proj .actions { margin-top: 18px; }
+@media (max-width: 900px) {
+  .proj { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 20px; }
+  .proj h2 { font-size: 24px; }
+}

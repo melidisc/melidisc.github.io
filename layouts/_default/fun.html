@@ -1,0 +1,36 @@
+{{/* "Fun" page (design V2): side projects published on GitHub.
+     Used by content/fun.md (layout: fun). Entries are data in that file's front
+     matter (`projects:`), so a new project is a new list item, not new markup.
+     Reuses V1 styles: page header (.phead), card (.card), buttons (.btn, .btn.alt). */}}
+{{ define "main" }}
+<div class="phead">
+  <div class="wrap narrow">
+    {{ with .Params.label }}<p class="path">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.intro }}<div class="md"><p>{{ . }}</p></div>{{ end }}
+  </div>
+</div>
+<div class="blk">
+  <div class="wrap narrow">
+    <ul class="projects">
+      {{ range $p := .Params.projects }}
+      <li class="card proj">
+        {{ with $p.image }}{{ with resources.Get . }}
+          {{ $img := .Resize "720x webp q75" }}
+          <figure class="proj-shot"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $p.alt }}" decoding="async"></figure>
+        {{ else }}{{ errorf "fun.html: image %q not found under assets/" . }}{{ end }}{{ end }}
+        <div class="proj-body">
+          <h2>{{ .name }}</h2>
+          <p>{{ .description }}</p>
+          {{ with .note }}<p>{{ . }}</p>{{ end }}
+          <div class="actions">
+            {{ with .demo }}<a class="btn" href="{{ . }}">Live demo →</a>{{ end }}
+            {{ with .repo }}<a class="btn alt" href="{{ . }}">Code on GitHub →</a>{{ end }}
+          </div>
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</div>
+{{ end }}
