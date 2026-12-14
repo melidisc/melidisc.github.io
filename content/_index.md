@@ -59,7 +59,7 @@ sections:
         <div class="outs">
           <div class="out"><span class="tagline">At Ada Support</span><p>I spearheaded R&amp;D projects that led to their Generative AI chatbot platform, now serving millions of customer interactions. My work resulted in 2 US patents for conversational AI.</p></div>
           <div class="out"><span class="tagline">At Omilia</span><p>I designed voice biometrics and speech recognition systems for enterprise contact centers.</p></div>
-          <div class="out"><span class="tagline">In academia</span><p>My PhD research on neural network architectures for robotics produced 7+ publications in IEEE and Springer journals.</p><p class="more"><a href="/publication/">View publications →</a></p></div>
+          <div class="out"><span class="tagline">In academia</span><p>My PhD research on neural network architectures for robotics produced 7+ publications in venues including IEEE, Springer and Applied Sciences.</p><p class="more"><a href="/publication/">View publications →</a></p></div>
         </div>
         <div class="metrics" aria-label="Measured results at Ada Support">
           <div class="metric"><b>80% → 90%+</b><span>top-5 retrieval accuracy after a context management pipeline redesign (Ada)</span></div>

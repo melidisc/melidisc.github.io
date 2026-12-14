@@ -23,11 +23,10 @@ sections:
       text: |-
         Get weekly insights on AI/ML engineering, Agentic AI patterns, and practical tips from 10+ years of building production AI systems.
         
-        <div class="substack-embed-card">
-          <iframe src="https://melidisc.substack.com/embed" width="100%" height="150" frameborder="0" scrolling="no"></iframe>
-        </div>
-        
-        <div style="text-align: center; margin: 1rem 0;">
+        <div class="sub-links">
+          <a href="https://melidisc.substack.com/subscribe" target="_blank" class="cta-button-secondary">
+            Subscribe on Substack →
+          </a>
           <a href="https://melidisc.substack.com" target="_blank" class="cta-button-secondary">
             Read Posts on Substack →
           </a>
