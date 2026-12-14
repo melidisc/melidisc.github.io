@@ -28,7 +28,7 @@ sections:
         </div>
         
         <div style="text-align: center; margin: 1rem 0;">
-          <a href="https://melidisc.substack.com" target="_blank" class="cta-button" style="display: inline-block; padding: 1rem 2rem; font-size: 1.1rem;">
+          <a href="https://melidisc.substack.com" target="_blank" class="cta-button-secondary">
             Read Posts on Substack →
           </a>
         </div>

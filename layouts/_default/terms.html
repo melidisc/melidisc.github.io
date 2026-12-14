@@ -4,7 +4,7 @@
   <div class="wrap narrow">
     <a class="back" data-pagefind-ignore href="/publication/">← All publications</a>
     <p class="path">Browse publications by {{ if eq .Type "publication_types" }}type{{ else }}topic{{ end }}</p>
-    <h1>{{ if eq .Type "publication_types" }}{{ i18n "publication_type" | default .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+    <h1>{{ if eq .Type "publication_types" }}Publication types{{ else }}{{ .Title }}{{ end }}</h1>
     {{ with .Content }}<div class="md">{{ . }}</div>{{ end }}
     <ul class="chips" style="margin-top:28px">
       {{ $type := .Type }}

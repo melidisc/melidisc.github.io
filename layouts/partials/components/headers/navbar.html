@@ -33,6 +33,13 @@
     </div>
   </div>
 </header>
+<script>
+/* Phone menu: close when keyboard focus leaves it, on Escape (focus returns to "Menu"), or on a click outside. Without JS the native <details> still opens and closes. */
+(function(){var d=document.querySelector('details.menu');if(!d)return;var s=d.querySelector('summary');
+d.addEventListener('focusout',function(e){if(d.open&&e.relatedTarget&&!d.contains(e.relatedTarget))d.open=false;});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus();}});
+document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});})();
+</script>
 {{ if $show_search }}
 <div id="search" class="hidden p-3"></div>
 {{ end }}

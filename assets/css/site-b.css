@@ -2,6 +2,8 @@
    Layout and structure from design B ("proof"); visual style from design C ("lab"):
    warm paper with a dotted grid, near-black ink, Okabe-Ito blue for links,
    Okabe-Ito orange as decoration only (never carries meaning).
+   Fonts (self-hosted, latin subset, static/fonts/): Space Grotesk (Florian Karsten)
+   and JetBrains Mono (JetBrains), both SIL Open Font License 1.1, https://openfontlicense.org
    Loaded from layouts/partials/hooks/head-end/custom-styles.html. */
 
 @font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
@@ -410,3 +412,6 @@ footer.site-foot .footer-license-icons { display: none; }
 @media print { header.top, .mobile-cta, details.menu, #search { display: none !important; } html body { background: #fff; } }
 /* X timeline fallback link (news page) stays a 44 px tap target */
 a.twitter-timeline { display: inline-flex; align-items: center; min-height: 44px; }
+/* standalone 'more' link inside an outcome card: own line, 44 px tap target */
+.out .more { margin: 6px 0 0; }
+.out .more a { display: inline-flex; align-items: center; min-height: 44px; }
