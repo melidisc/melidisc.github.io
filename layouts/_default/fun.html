@@ -1,7 +1,9 @@
 {{/* "Fun" page (design V2): side projects published on GitHub.
      Used by content/fun.md (layout: fun). Entries are data in that file's front
      matter (`projects:`), so a new project is a new list item, not new markup.
-     Reuses V1 styles: page header (.phead), card (.card), buttons (.btn, .btn.alt). */}}
+     Reuses V1 styles: page header (.phead), card (.card), buttons (.btn, .btn.alt).
+     Text and buttons come first in the source (so on phones the buttons sit above
+     the screenshot); on desktop the grid puts the screenshot in the left column. */}}
 {{ define "main" }}
 <div class="phead">
   <div class="wrap narrow">
@@ -15,10 +17,6 @@
     <ul class="projects">
       {{ range $p := .Params.projects }}
       <li class="card proj">
-        {{ with $p.image }}{{ with resources.Get . }}
-          {{ $img := .Resize "720x webp q75" }}
-          <figure class="proj-shot"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $p.alt }}" decoding="async"></figure>
-        {{ else }}{{ errorf "fun.html: image %q not found under assets/" . }}{{ end }}{{ end }}
         <div class="proj-body">
           <h2>{{ .name }}</h2>
           <p>{{ .description }}</p>
@@ -28,6 +26,10 @@
             {{ with .repo }}<a class="btn alt" href="{{ . }}">Code on GitHub →</a>{{ end }}
           </div>
         </div>
+        {{ with $p.image }}{{ with resources.Get . }}
+          {{ $img := .Resize "720x webp q75" }}
+          <figure class="proj-shot"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $p.alt }}" decoding="async"></figure>
+        {{ else }}{{ errorf "fun.html: image %q not found under assets/" . }}{{ end }}{{ end }}
       </li>
       {{ end }}
     </ul>
