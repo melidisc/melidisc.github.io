@@ -44,7 +44,7 @@ h3, h4 { font-weight: 600; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 img { max-width: 100%; height: auto; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
-.wrap.narrow { max-width: 920px; }
+.wrap.narrow, .bio .wrap { max-width: 1040px; }
 .mono { font-family: var(--mono); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
@@ -179,6 +179,7 @@ section.band.final { padding: 64px 0 80px; }
 .phead { padding: 56px 0 8px; }
 .phead .path, .path { font-family: var(--mono); font-size: 14px; color: var(--muted); margin: 0 0 14px; }
 .phead h1 { font-size: 56px; line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; }
+.phead .md { margin-top: 16px; }
 .phead .lead, .phead .md p { font-size: 20px; line-height: 1.55; color: var(--text); max-width: 62ch; margin: 18px 0 0; }
 
 /* every markdown block (layouts/partials/blox/markdown.html) */
@@ -207,7 +208,6 @@ section.band.final { padding: 64px 0 80px; }
 .md li::marker { color: var(--ink); }
 .md hr { border: 0; border-top: 1.5px dashed var(--line); margin: 26px 0; }
 .md em { color: var(--text); }
-.md a:not(.btn):not(.cta-button):not(.cta-button-secondary) { min-height: 0; }
 
 /* long text sits on a white card so the dots never sit under it */
 .blk.on-card .md, .experience-card .md, .current-role .md, .academic-card .md,
@@ -250,6 +250,10 @@ section.band.final { padding: 64px 0 80px; }
 .contact-section .cta-final h2 { font-size: 36px; line-height: 1.15; }
 .contact-section .cta-final p { font-size: 19px !important; color: var(--text) !important; }
 .contact-section .cta-final .cta-button { min-height: 56px; font-size: 16px; padding: 0 24px; margin-top: 10px !important; }
+
+/* standalone links get a 44px tap target (inline links inside sentences are exempt) */
+.md p > a:only-child:not(.btn):not(.cta-button):not(.cta-button-secondary), .md li > a:only-child, .md p > strong:first-child > a, .md p > br + a, .facts dd > a, footer.site-foot .legal a {
+  display: inline-flex; align-items: center; min-height: 44px; }
 
 /* blog embeds */
 .substack-embed-card { background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; padding: 8px; margin: 18px 0; overflow: hidden; }
@@ -357,7 +361,8 @@ footer.site-foot .footer-license-icons { display: none; }
   .contact-card ul { font-size: 16px; overflow-wrap: anywhere; }
   .phead { padding: 32px 0 0; }
   .phead h1 { font-size: 38px; }
-  .phead .lead, .phead .md p { font-size: 18px; }
+  .phead .md { margin-top: 16px; }
+.phead .lead, .phead .md p { font-size: 18px; }
   .md { font-size: 17px; }
   .blk.on-card .md, .experience-card .md, .current-role .md, .academic-card .md,
   .publication-list, .patent-list, .conference-list, .svc-card .md, .bio-card { padding: 22px 20px; }
@@ -378,8 +383,11 @@ footer.site-foot .footer-license-icons { display: none; }
   .article .meta, .item .meta, .path, .phead .path { font-size: 16px; }
   footer.site-foot .grid3 { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 32px; }
   footer.site-foot .legal p { font-size: 15px; }
-  .trust p, .out .tagline, .bio-side h2, footer.site-foot h2, .sh .k { font-size: 15px; }
+  .trust p, .out .tagline, .bio-side h2, footer.site-foot h2, .sh .k, .tag { font-size: 16px; }
   .btn, a.cta-button, a.cta-button-secondary { font-size: 16px; }
+  details.menu summary, .who p b, .btn.alt, a.cta-button-secondary, .chips a, .back, .facts dt, .page-links a, .btn-outline-primary,
+  footer.site-foot h2, footer.site-foot .legal, footer.site-foot .legal p, .out .tagline, .head > a, .textlink, .bio-side .edu small,
+  .sh .k, .chips a .count { font-size: 16px; }
   .mobile-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: rgba(251,251,248,0.97);
     border-top: 1.5px solid var(--ink); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
   .mobile-cta .btn { width: 100%; min-height: 52px; box-shadow: 3px 3px 0 var(--blue); }

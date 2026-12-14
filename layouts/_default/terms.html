@@ -2,8 +2,8 @@
 {{ define "main" }}
 <article class="article">
   <div class="wrap narrow">
-    <a class="back" href="/publication/">← All publications</a>
-    <p class="path">Browse publications by {{ lower .Title | replace "_" " " }}</p>
+    <a class="back" data-pagefind-ignore href="/publication/">← All publications</a>
+    <p class="path">Browse publications by {{ if eq .Type "publication_types" }}type{{ else }}topic{{ end }}</p>
     <h1>{{ if eq .Type "publication_types" }}{{ i18n "publication_type" | default .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
     {{ with .Content }}<div class="md">{{ . }}</div>{{ end }}
     <ul class="chips" style="margin-top:28px">

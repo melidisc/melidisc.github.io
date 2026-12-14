@@ -2,7 +2,7 @@
      Brand + location, every page that is not in the top menu, contact links,
      the licence notice, and the sticky phone "Book a call" button. */}}
 {{ $btn := site.Params.header.navbar.button }}
-<footer class="site-foot">
+<footer class="site-foot" data-pagefind-ignore="all">
   <div class="wrap grid3">
     <div>
       <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "b/mark.html" . }}<span>Neuralithmics</span></a>

@@ -187,9 +187,9 @@ sections:
         
         ### External Links
         
-        [ResearchGate Profile](https://www.researchgate.net/profile/Christos-Melidis)  
-        [PhD Thesis - University of Plymouth](https://pearl.plymouth.ac.uk/handle/10026.1/9998)  
-        [LinkedIn Publications](https://linkedin.com/in/christos-melidis)
+        - [ResearchGate Profile](https://www.researchgate.net/profile/Christos-Melidis)
+        - [PhD Thesis - University of Plymouth](https://pearl.plymouth.ac.uk/handle/10026.1/9998)
+        - [LinkedIn Publications](https://linkedin.com/in/christos-melidis)
         
     design:
       columns: '1'

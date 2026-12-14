@@ -4,7 +4,7 @@
 {{ with .Params.publication_types }}{{ $t := index . 0 }}{{ $type_display = i18n (printf "pub_%s" (replace $t "-" "_")) | default (title $t) }}{{ end }}
 <article class="article">
   <div class="wrap narrow">
-    <a class="back" href="/publication/">← All publications</a>
+    <a class="back" data-pagefind-ignore href="/publication/">← All publications</a>
     <p class="path">{{ i18n "publication" | default "Publication" }}{{ with $type_display }} · {{ . }}{{ end }}</p>
     <h1>{{ .Title }}</h1>
     <p class="meta">

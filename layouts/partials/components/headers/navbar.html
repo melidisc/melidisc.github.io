@@ -4,7 +4,7 @@
 {{ $current := .RelPermalink }}
 {{ $show_search := site.Params.header.navbar.show_search | default false }}
 {{ $btn := site.Params.header.navbar.button }}
-<header id="site-header" class="top">
+<header id="site-header" class="top" data-pagefind-ignore="all">
   <div class="wrap">
     <a class="brand" href="{{ site.Home.RelPermalink }}" title="{{ site.Title }}">{{ partial "b/mark.html" . }}<span>Neuralithmics</span></a>
     <div class="hdr-right">
