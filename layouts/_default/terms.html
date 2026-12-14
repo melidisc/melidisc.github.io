@@ -1,0 +1,22 @@
+{{/* Taxonomy index, e.g. /tags/ and /publication_types/ (project override, design V1). */}}
+{{ define "main" }}
+<article class="article">
+  <div class="wrap narrow">
+    <a class="back" href="/publication/">← All publications</a>
+    <p class="path">Browse publications by {{ lower .Title | replace "_" " " }}</p>
+    <h1>{{ if eq .Type "publication_types" }}{{ i18n "publication_type" | default .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+    {{ with .Content }}<div class="md">{{ . }}</div>{{ end }}
+    <ul class="chips" style="margin-top:28px">
+      {{ $type := .Type }}
+      {{ range .Data.Terms.Alphabetical }}
+        {{ with site.GetPage (printf "/%s/%s" $type .Name) }}
+        {{ $label := .Title }}
+        {{ if eq $type "publication_types" }}{{ $label = i18n (printf "pub_%s" (replace .Data.Term "-" "_")) | default .Title }}{{ end }}
+        <li><a href="{{ .RelPermalink }}">{{ $label }}<span class="count">{{ len .Pages }}</span></a></li>
+        {{ end }}
+      {{ end }}
+    </ul>
+  </div>
+</article>
+{{ partial "b/cta.html" . }}
+{{ end }}

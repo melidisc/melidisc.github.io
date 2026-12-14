@@ -1,0 +1,47 @@
+{{/* Block "b-hero" (design V1): B's two-column hero. Left: small portrait with
+     name and role, headline, lead, two actions, a note. Right: the neural-node
+     motif from design C (decorative) with one proof badge.
+     Front matter: content.name, content.role, content.title, content.text,
+     content.primary {text,url}, content.secondary {text,url}, content.note,
+     content.badge {title,text}. */}}
+{{ $c := .wcBlock.content }}
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="who">
+        {{ partial "b/avatar.html" (dict "size" 64 "class" "avatar") }}
+        <p><b>{{ $c.name }}</b>{{ $c.role }}</p>
+      </div>
+      <h1>{{ $c.title }}</h1>
+      <p class="lead">{{ $c.text }}</p>
+      <div class="actions">
+        {{ with $c.primary }}<a class="btn" href="{{ .url }}">{{ .text }}</a>{{ end }}
+        {{ with $c.secondary }}<a class="btn alt" href="{{ .url }}">{{ .text }}</a>{{ end }}
+      </div>
+      {{ with $c.note }}<p class="note">{{ . }}</p>{{ end }}
+    </div>
+    <div class="motif-box">
+      <svg class="motif" viewBox="0 0 480 420" fill="none" aria-hidden="true" focusable="false">
+        <g stroke="#16181d" stroke-linecap="round">
+          <path d="M240,70 C150,126 104,206 100,350" stroke-width="3"/>
+          <path d="M100,350 C180,406 304,406 380,350" stroke-width="3"/>
+          <path d="M380,350 C404,222 344,126 240,70" stroke-width="2.5" stroke-dasharray="1 12"/>
+          <path d="M268,86 C344,98 388,114 408,146" stroke-width="1.6" stroke-dasharray="1 7"/>
+          <path d="M240,70 C232,150 236,230 250,260" stroke-width="1.4" stroke-dasharray="1 7"/>
+          <path d="M100,350 C160,300 210,272 250,260" stroke-width="1.4"/>
+          <path d="M380,350 C330,300 290,272 250,260" stroke-width="1.4" stroke-dasharray="1 7"/>
+          <path d="M408,146 C440,180 452,220 446,262" stroke-width="1.2" stroke-dasharray="1 6"/>
+          <path d="M100,350 C64,330 44,300 40,262" stroke-width="1.2" stroke-dasharray="1 6"/>
+        </g>
+        <circle cx="240" cy="70" r="20" fill="#16181d"/>
+        <circle cx="100" cy="350" r="20" fill="#16181d"/>
+        <circle cx="380" cy="350" r="20" fill="#16181d"/>
+        <circle cx="408" cy="146" r="10" fill="#0072b2"/>
+        <rect x="240" y="250" width="20" height="20" rx="3" fill="#e69f00" stroke="#16181d" stroke-width="1.5"/>
+        <circle cx="446" cy="262" r="7" fill="#fbfbf8" stroke="#16181d" stroke-width="2"/>
+        <circle cx="40" cy="262" r="7" fill="#fbfbf8" stroke="#16181d" stroke-width="2"/>
+      </svg>
+      {{ with $c.badge }}<div class="badge"><b>{{ .title }}</b><span>{{ .text }}</span></div>{{ end }}
+    </div>
+  </div>
+</div>

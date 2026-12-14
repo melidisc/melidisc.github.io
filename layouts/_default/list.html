@@ -1,0 +1,23 @@
+{{/* List page, e.g. one tag (/tags/robotics/) or one publication type (project override, design V1). */}}
+{{ define "main" }}
+{{ $label := .Title }}
+{{ if and (eq .Kind "term") (eq .Type "publication_types") }}{{ $label = i18n (printf "pub_%s" (replace .Data.Term "-" "_")) | default .Title }}{{ end }}
+<article class="article">
+  <div class="wrap narrow">
+    <a class="back" href="/publication/">← All publications</a>
+    <p class="path">{{ if eq .Kind "term" }}{{ if eq .Type "tags" }}Topic{{ else }}{{ i18n "publication_type" }}{{ end }} · {{ len .Pages }} {{ if eq (len .Pages) 1 }}item{{ else }}items{{ end }}{{ end }}</p>
+    <h1>{{ $label }}</h1>
+    {{ with .Content }}<div class="md">{{ . }}</div>{{ end }}
+    <div class="list">
+      {{ range .Pages.ByDate.Reverse }}
+      <div class="item">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p class="meta">{{ .Date.Format "2006" }}{{ with .Params.publication }} · {{ . | markdownify }}{{ end }}</p>
+        {{ with .Params.summary }}<p>{{ . | markdownify }}</p>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</article>
+{{ partial "b/cta.html" . }}
+{{ end }}

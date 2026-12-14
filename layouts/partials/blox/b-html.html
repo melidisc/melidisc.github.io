@@ -1,0 +1,24 @@
+{{/* Block "b-html" (design V1): a full-width section with a B-style head
+     (title, optional intro line and an optional "more" link on the right) and
+     hand-written HTML in `content.text` (cards, figure rows, step lists).
+     Front matter: content.title, content.subtitle, content.link {text, url},
+     content.text (HTML), design.band: solid|final, design.raw: true (text only, no wrapper). */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $c := $block.content }}
+{{ if $block.design.raw }}{{ $c.text | safeHTML }}{{ else }}
+<section class="band{{ with $block.design.band }} {{ . }}{{ end }}"{{ with $block.id }} aria-labelledby="{{ . }}-h"{{ end }}>
+  <div class="wrap">
+    {{ with $c.title }}
+    <div class="head">
+      <div>
+        <div class="sh"><span class="node" aria-hidden="true"></span><h2{{ with $block.id }} id="{{ . }}-h"{{ end }}>{{ . }}</h2></div>
+        {{ with $c.subtitle }}<p>{{ . }}</p>{{ end }}
+      </div>
+      {{ with $c.link }}<a href="{{ .url }}">{{ .text }}</a>{{ end }}
+    </div>
+    {{ end }}
+    {{ $c.text | safeHTML }}
+  </div>
+</section>
+{{ end }}

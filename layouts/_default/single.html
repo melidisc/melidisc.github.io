@@ -1,0 +1,12 @@
+{{/* Generic single page (project override, design V1). Used by pages without a
+     dedicated layout, e.g. the hidden /news/ page. */}}
+{{ define "main" }}
+<article class="article">
+  <div class="wrap narrow">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.description }}<p class="meta">{{ . }}</p>{{ end }}
+  </div>
+</article>
+<div class="blk"><div class="wrap narrow"><div class="md">{{ .Content }}</div></div></div>
+{{ partial "b/cta.html" . }}
+{{ end }}

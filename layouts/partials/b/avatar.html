@@ -1,0 +1,10 @@
+{{/* Small round portrait from the author profile (content/authors/admin/avatar.jpg),
+     resized by Hugo to a 320x320 WebP; never the full-size original.
+     Usage: partial "b/avatar.html" (dict "size" 64 "class" "avatar") */}}
+{{ $person := site.GetPage "/authors/admin" }}
+{{ with $person }}
+  {{ with (.Resources.ByType "image").GetMatch "*avatar*" }}
+    {{ $img := .Fill "320x320 Center webp q80" }}
+    <img class="{{ $.class | default "avatar" }}" src="{{ $img.RelPermalink }}" width="{{ $.size }}" height="{{ $.size }}" alt="Christos Melidis" loading="eager" decoding="async">
+  {{ end }}
+{{ end }}

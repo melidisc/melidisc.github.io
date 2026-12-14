@@ -1,0 +1,40 @@
+{{/* Project override of the Hugo Blox footer: design V1 (B layout, C visuals).
+     Brand + location, every page that is not in the top menu, contact links,
+     the licence notice, and the sticky phone "Book a call" button. */}}
+{{ $btn := site.Params.header.navbar.button }}
+<footer class="site-foot">
+  <div class="wrap grid3">
+    <div>
+      <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "b/mark.html" . }}<span>Neuralithmics</span></a>
+      <p>Christos Melidis, PhD · AI &amp; Machine Learning Consultant</p>
+      <p>Thessaloniki, Greece (remote globally)</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/work/">Work &amp; results</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/publication/">Publications &amp; patents</a></li>
+        <li><a href="/credentials/">Credentials</a></li>
+        <li><a href="/blog/">Blog &amp; newsletter</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:christos@neuralithmics.com">christos@neuralithmics.com</a></li>
+        <li><a href="https://linkedin.com/in/christos-melidis" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/melidisc" rel="noopener">GitHub</a></li>
+        <li><a href="https://orcid.org/0000-0003-2339-6696" rel="noopener">ORCID</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    {{ partial "site_footer_license" . }}
+    <p>Built with <a href="https://hugoblox.com/?utm_campaign=poweredby" rel="noopener">Hugo Blox Builder</a>.</p>
+  </div>
+</footer>
+{{ if $btn.enable }}
+<div class="mobile-cta"><a class="btn" href="{{ $btn.url }}">Book a Discovery Call →</a></div>
+{{ end }}
