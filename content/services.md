@@ -16,10 +16,11 @@ sections:
     design:
       columns: '1'
       css_class: header-section
+      wide: true
 
   - block: markdown
     content:
-      title: '🎯 Agentic AI & LLM Applications'
+      title: 'Agentic AI & LLM Applications'
       text: |-
         Build production-ready AI agent systems that scale. I've shipped chatbots serving millions of users and hold **2 US patents** in this space.
         
@@ -37,10 +38,12 @@ sections:
         
     design:
       columns: '1'
+      css_class: svc-card
+      icon: chat
 
   - block: markdown
     content:
-      title: '🗣️ Voice & NLP Technologies'
+      title: 'Voice & NLP Technologies'
       text: |-
         End-to-end voice and natural language solutions, from speech recognition to sentiment analysis.
         
@@ -57,10 +60,12 @@ sections:
         
     design:
       columns: '1'
+      css_class: svc-card
+      icon: mic
 
   - block: markdown
     content:
-      title: '🔬 Research to Production'
+      title: 'Research to Production'
       text: |-
         Turn cutting-edge research into scalable, production-ready systems. I specialize in bridging the gap between academic papers and real-world implementation.
         
@@ -77,10 +82,12 @@ sections:
         
     design:
       columns: '1'
+      css_class: svc-card
+      icon: flask
 
   - block: markdown
     content:
-      title: '📈 B2B Intelligence & Data Products'
+      title: 'B2B Intelligence & Data Products'
       text: |-
         AI-powered solutions for business intelligence, lead scoring, and data enrichment—proven in FinTech and enterprise contexts.
         
@@ -96,10 +103,12 @@ sections:
         
     design:
       columns: '1'
+      css_class: svc-card
+      icon: chart
 
   - block: markdown
     content:
-      title: '📊 AI Strategy & Technical Leadership'
+      title: 'AI Strategy & Technical Leadership'
       text: |-
         Strategic guidance for AI initiatives, from roadmap planning to hands-on implementation leadership.
         
@@ -116,33 +125,22 @@ sections:
         
     design:
       columns: '1'
+      css_class: svc-card
+      icon: compass
 
   - block: markdown
     content:
       title: 'Engagement Models'
       text: |-
-        <div class="engagement-models">
-        
-        ### 💼 Project-Based
-        
-        Fixed scope and timeline for well-defined deliverables. Best for: POCs, specific implementations, research projects.
-        
-        ---
-        
-        ### ⏱️ Hourly Consulting
-        
-        Flexible engagement for advisory, code reviews, and technical guidance. Best for: Ongoing support, ad-hoc questions.
-        
-        ---
-        
-        ### 📅 Retainer
-        
-        Dedicated monthly hours for continuous collaboration. Best for: Long-term partnerships, fractional AI leadership.
-        
+        <div class="cards">
+          <div class="card"><div class="ico" aria-hidden="true">{{< b-icon briefcase >}}</div><h3>Project-Based</h3><p>Fixed scope and timeline for well-defined deliverables. Best for: POCs, specific implementations, research projects.</p></div>
+          <div class="card"><div class="ico" aria-hidden="true">{{< b-icon clock >}}</div><h3>Hourly Consulting</h3><p>Flexible engagement for advisory, code reviews, and technical guidance. Best for: Ongoing support, ad-hoc questions.</p></div>
+          <div class="card"><div class="ico" aria-hidden="true">{{< b-icon calendar >}}</div><h3>Retainer</h3><p>Dedicated monthly hours for continuous collaboration. Best for: Long-term partnerships, fractional AI leadership.</p></div>
         </div>
         
     design:
       columns: '1'
+      wide: true
 
   - block: markdown
     content:
@@ -161,4 +159,5 @@ sections:
     design:
       columns: '1'
       css_class: contact-section
+      wide: true
 ---

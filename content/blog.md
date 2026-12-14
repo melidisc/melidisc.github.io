@@ -19,7 +19,7 @@ sections:
 
   - block: markdown
     content:
-      title: '📬 Subscribe to My Newsletter'
+      title: 'Subscribe to My Newsletter'
       text: |-
         Get weekly insights on AI/ML engineering, Agentic AI patterns, and practical tips from 10+ years of building production AI systems.
         
@@ -29,7 +29,7 @@ sections:
         
         <div style="text-align: center; margin: 1rem 0;">
           <a href="https://melidisc.substack.com" target="_blank" class="cta-button" style="display: inline-block; padding: 1rem 2rem; font-size: 1.1rem;">
-            📰 Read Posts on Substack →
+            Read Posts on Substack →
           </a>
         </div>
         
@@ -38,7 +38,7 @@ sections:
 
   - block: markdown
     content:
-      title: '📝 Latest Posts'
+      title: 'Latest Posts'
       text: |-
         <div class="stackblocks-embed" data-stackblock="cmkl0778w029401qiqyz4eehj"></div>
         <script src="https://frame.stackblocks.app/frame.js"></script>
