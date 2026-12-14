@@ -13,3 +13,6 @@ main:
   - name: Blog
     url: /blog/
     weight: 30
+  - name: Fun
+    url: /fun/
+    weight: 40
