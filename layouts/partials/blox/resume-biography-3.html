@@ -16,6 +16,7 @@
       <div class="bio-top">
         {{ partial "b/avatar.html" (dict "size" 128 "class" "avatar") }}
         <div>
+          <p class="path">{{ $page.Title }}</p>
           <h1>{{ $person_page.Title }}</h1>
           {{ with $person.role }}<p class="role">{{ . | markdownify }}</p>{{ end }}
         </div>
@@ -24,7 +25,7 @@
       <div class="md">{{ . }}</div>
       {{ end }}
       <div class="actions">
-        <a class="btn" href="mailto:christos@neuralithmics.com">Book a Discovery Call →</a>
+        <a class="btn bio-book" href="mailto:christos@neuralithmics.com">Book a Discovery Call →</a>
         {{ with $block.content.button }}<a class="btn alt" href="{{ .url }}">{{ .text }}</a>{{ end }}
       </div>
       <ul class="profiles" aria-label="Profiles">

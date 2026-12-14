@@ -192,6 +192,12 @@ section.band.final { padding: 64px 0 80px; }
 .blk.sub { padding-bottom: 0; }
 .blk.sub + .blk { padding-top: 16px; }
 .blk .sh .ico { margin: 0; width: 44px; height: 44px; align-self: center; }
+/* long titles wrap inside the h2; the node stays beside the first line */
+.blk .sh { flex-wrap: nowrap; align-items: flex-start; }
+.blk .sh h2 { min-width: 0; }
+.blk .sh .node { align-self: flex-start; margin-top: 12px; }
+.blk.sub .sh .node { margin-top: 7px; }
+.bio-top .path { margin: 0 0 6px; }
 
 /* readable markdown text (replaces Tailwind "prose") */
 .md { font-size: 17px; line-height: 1.65; color: var(--text); max-width: 760px; }
@@ -349,6 +355,9 @@ footer.site-foot .footer-license-icons { display: none; }
   .sh h2 { font-size: 30px; }
   .blk .sh h2 { font-size: 28px; }
   .blk.sub .sh h2 { font-size: 23px; }
+  .blk .sh .node { margin-top: 8px; }
+  .blk.sub .sh .node { margin-top: 6px; }
+  .bio .actions .bio-book { display: none; }
   ol.steps { gap: 0; }
   ol.steps::before { display: none; }
   ol.steps li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; border-left: 2.5px dashed var(--ink); }
@@ -399,3 +408,5 @@ footer.site-foot .footer-license-icons { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .btn, a.cta-button { transition: none; } }
 @media print { header.top, .mobile-cta, details.menu, #search { display: none !important; } html body { background: #fff; } }
+/* X timeline fallback link (news page) stays a 44 px tap target */
+a.twitter-timeline { display: inline-flex; align-items: center; min-height: 44px; }
