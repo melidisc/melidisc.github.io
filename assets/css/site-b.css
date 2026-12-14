@@ -440,5 +440,6 @@ a.twitter-timeline { display: inline-flex; align-items: center; min-height: 44px
 /* Phone menu (JS on): never runs under the fixed "Book a Discovery Call" bar on short
    (landscape) screens; scrolls inside instead. 68px header + 84px bar. */
 @media (max-width: 900px) {
-  details.menu .menu-panel { max-height: calc(100vh - 62px - 84px - env(safe-area-inset-bottom)); overflow-y: auto; }
+  details.menu .menu-panel { max-height: calc(100vh - 62px - 84px - env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 62px - 84px - env(safe-area-inset-bottom)); overflow-y: auto; }
 }
