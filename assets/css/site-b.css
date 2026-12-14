@@ -437,3 +437,8 @@ a.twitter-timeline { display: inline-flex; align-items: center; min-height: 44px
   .proj-shot, .proj-body { grid-column: 1; grid-row: auto; }
   .proj h2 { font-size: 24px; }
 }
+/* Phone menu (JS on): never runs under the fixed "Book a Discovery Call" bar on short
+   (landscape) screens; scrolls inside instead. 68px header + 84px bar. */
+@media (max-width: 900px) {
+  details.menu .menu-panel { max-height: calc(100vh - 62px - 84px - env(safe-area-inset-bottom)); overflow-y: auto; }
+}

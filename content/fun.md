@@ -4,7 +4,7 @@ summary: "Side projects I built for fun and published on GitHub, each with a liv
 layout: fun
 # Page label above the heading and the one-sentence intro.
 label: Side projects
-intro: "Things I built for fun and published on GitHub. Each one has a live demo you can try in the browser."
+intro: "Things I built for fun and published on GitHub, each with a live demo you can try in the browser."
 # One entry per project. Add a new project by adding an item here (no markup needed).
 #   name, description: plain text
 #   demo, repo: full URLs (no tracking parameters)

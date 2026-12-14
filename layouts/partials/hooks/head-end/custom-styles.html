@@ -6,5 +6,6 @@
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{/* Dark mode is off in this design: clear any saved theme choice from the old toggle. */}}
 <script>try{localStorage.removeItem("wc-color-theme")}catch(e){}document.documentElement.classList.remove("dark");</script>
-{{/* Without JS: no search button, and the phone menu opens in the page flow (pushes content down) so it never covers links. */}}
-<noscript><style>#search_toggle{display:none!important}header.top .wrap{flex-wrap:wrap}.hdr-right{align-items:flex-start;padding:12px 0;margin-left:auto}details.menu .menu-panel{position:static;margin-top:10px;box-shadow:none}</style></noscript>
+{{/* Without JS: no search button, and the phone menu opens in the page flow (pushes content down) so it never covers links.
+     While it is open the header stops being sticky, so on short (landscape) screens the page can scroll the last links above the fixed call bar. */}}
+<noscript><style>#search_toggle{display:none!important}header.top .wrap{flex-wrap:wrap}.hdr-right{align-items:flex-start;padding:12px 0;margin-left:auto}details.menu .menu-panel{position:static;margin-top:10px;box-shadow:none;max-height:none;overflow:visible}.page-header:has(details.menu[open]){position:static}</style></noscript>
