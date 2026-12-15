@@ -1,0 +1,19 @@
+{{/* Project override of Hugo Blox's `jsonld/website.html`: adds @id, name and the
+     publisher (the Person block from jsonld/person.html, who holds the site's copyright). */}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": {{ printf "%s#website" site.BaseURL }},
+  "name": {{ site.Title }},
+  {{- if site.Params.features.search.provider }}
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {{ printf "%s?q={search_term_string}" site.BaseURL }},
+    "query-input": "required name=search_term_string"
+  },
+  {{end -}}
+  "publisher": {"@id": {{ printf "%s#person" site.BaseURL }}},
+  "url": {{ site.BaseURL }}
+}
+</script>

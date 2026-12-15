@@ -1,7 +1,8 @@
 {{/* Project override of Hugo Blox's `jsonld/business.html`.
-     Upstream only emits @type/@id/name/logo/url - adds description, email,
-     and sameAs (the author's real profile links) for richer entity /
-     E-E-A-T signals. local_business_type lets the configured site_type
+     Upstream only emits @type/@id/name/logo/url - adds description and email.
+     The author's profile links (sameAs) sit on the Person block (jsonld/person.html),
+     because they are the author's profiles, not the business's.
+     local_business_type lets the configured site_type
      (e.g. LocalBusiness) be narrowed to a more specific schema.org subtype
      (e.g. ProfessionalService) - upstream reads that param but never uses it. */}}
 {{- $sharing_image := resources.GetMatch (path.Join "media" "sharing.*") -}}
@@ -15,7 +16,7 @@
 {
   "@context": "https://schema.org",
   "@type": {{ $type }},
-  "@id": {{site.BaseURL}},
+  "@id": {{ printf "%s#organization" site.BaseURL }},
   "name": {{site.Params.marketing.seo.org_name | default site.Title}},
   {{ with site.Params.marketing.seo.description }}"description": {{.}},{{ end }}
   "logo": {{ partial "functions/get_logo_url" . }},
@@ -43,12 +44,6 @@
       {{- if eq .icon "envelope" }}"email": {{ replace .link "mailto:" "" | jsonify | safeJS }},
       {{ end -}}
     {{- end -}}
-    {{- $sameAs := slice -}}
-    {{- range $author.Params.profiles -}}
-      {{- if ne .icon "envelope" }}{{ $sameAs = $sameAs | append .link }}{{ end -}}
-    {{- end -}}
-    {{- with $sameAs }}"sameAs": {{ . | jsonify | safeJS }},
-    {{ end -}}
   {{- end }}
   "url": {{site.BaseURL}}
 }
