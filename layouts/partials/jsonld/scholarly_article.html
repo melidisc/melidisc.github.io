@@ -5,10 +5,12 @@
      No publisher: the site's business did not publish these papers. */}}
 {{- $page := .page -}}
 {{- $summary := .summary -}}
-{{- $me := strings.TrimSuffix ", PhD" ((site.GetPage "/authors/admin").Title | default "") -}}
+{{- $me := "" -}}
+{{- with site.GetPage "/authors/admin" }}{{ $me = strings.TrimSuffix ", PhD" .Title }}{{ end -}}
+{{- $featured_image := ($page.Resources.ByType "image").GetMatch "*featured*" -}}
 {{- $authors := slice -}}
 {{- range $page.Params.authors -}}
-  {{- if eq . $me -}}
+  {{- if and $me (eq . $me) -}}
     {{- $authors = $authors | append (dict "@type" "Person" "@id" (printf "%s#person" site.BaseURL) "name" .) -}}
   {{- else -}}
     {{- $authors = $authors | append (dict "@type" "Person" "name" .) -}}
@@ -25,6 +27,7 @@
   },
   "headline": {{ $page.Title }},
   "name": {{ $page.Title }},
+  {{ with $featured_image }}"image": [{{ .Permalink }}],{{ end }}
   {{ with $authors }}"author": {{ . | jsonify | safeJS }},{{ end }}
   {{ if not $page.Date.IsZero }}"datePublished": {{ $page.Date.Format "2006" }},{{ end }}
   {{ if and $journal $page.Params.publication }}"isPartOf": {"@type": "Periodical", "name": {{ $page.Params.publication }}},{{ end }}

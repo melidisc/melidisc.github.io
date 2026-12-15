@@ -180,15 +180,17 @@
        Width and height are read from the file. A wide image (at least 1.5:1) gets the
        large Twitter card; a square one gets the summary card. */}}
   {{ $featured_image := (.Resources.ByType "image").GetMatch "*featured*" }}
+  {{/* SVG has no width/height in Hugo and most sites do not show SVG previews: skip it. */}}
+  {{ $featured_raster := and $featured_image (ne $featured_image.MediaType.SubType "svg") }}
   {{ $og_image := "" }}
   {{ $og_w := 0 }}
   {{ $og_h := 0 }}
   {{ $og_alt := "" }}
-  {{ if $featured_image }}
+  {{ if $featured_raster }}
     {{ $og_image = $featured_image.Permalink }}
     {{ $og_w = $featured_image.Width }}
     {{ $og_h = $featured_image.Height }}
-    {{ $og_alt = .Params.image.alt_text | default "" }}
+    {{ with .Params.image }}{{ if reflect.IsMap . }}{{ $og_alt = .alt_text | default "" }}{{ end }}{{ end }}
   {{ else if site.Params.marketing.seo.image }}
     {{ $static_path := path.Join "static" site.Params.marketing.seo.image }}
     {{ if fileExists $static_path }}
@@ -208,7 +210,25 @@
   {{ end }}
   {{ $twitter_card := "summary" }}
   {{ if and (gt $og_h 0) (ge (mul $og_w 2) (mul $og_h 3)) }}{{ $twitter_card = "summary_large_image" }}{{ end }}
-  {{ $scr.Set "og_image" $og_image }}{{/* Set `og_image` globally for `rss.xml`. */}}
+
+  {{/* RSS keeps the theme's original image choice (unchanged upstream logic): rss.xml reads
+       `og_image` from Scratch, and this pass only changes the page head. */}}
+  {{ $rss_image := "" }}
+  {{ $sharing_image := resources.GetMatch (path.Join "media" "sharing.*") }}
+  {{ $avatar_image := (.Resources.ByType "image").GetMatch "avatar*" }}
+  {{ $has_logo := fileExists "assets/media/logo.png" | or (fileExists "assets/media/logo.svg") }}
+  {{ if (and (eq .Kind "term") $avatar_image) }}
+    {{ $rss_image = ($avatar_image.Fill "270x270 Center").Permalink }}
+  {{ else if $featured_image }}
+    {{ $rss_image = $featured_image.Permalink }}
+  {{ else if $sharing_image }}
+    {{ $rss_image = $sharing_image.Permalink }}
+  {{ else if $has_logo }}
+    {{ $rss_image = (partialCached "functions/get_logo" (dict "constraint" "fit" "size" 300)).Permalink }}
+  {{ else }}
+    {{ $rss_image = (partial "functions/get_site_icon" 512).Permalink }}
+  {{ end }}
+  {{ $scr.Set "og_image" $rss_image }}{{/* Set `og_image` globally for `rss.xml`. */}}
 
   {{/* Page title (project override): "<page> | <brand>" when that fits in 60 characters,
        otherwise the page name alone (long publication titles stay complete).
@@ -254,11 +274,13 @@
     {{ with $og_alt }}<meta name="twitter:image:alt" content="{{ . }}" />{{ end }}
   {{- end -}}
   <meta property="og:locale" content="{{ $og_locale }}" />
+  {{/* Publications store 1 January as a placeholder date, so only their year is a fact. */}}
+  {{ $pub_format := cond (eq .Type "publication") "2006" "2006-01-02T15:04:05-07:00" }}
   {{ if eq $og_type "article" }}
     {{ if not .PublishDate.IsZero }}
-      <meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05-07:00" | safeHTML }}" />
+      <meta property="article:published_time" content="{{ .PublishDate.Format $pub_format | safeHTML }}" />
     {{ else if not .Date.IsZero }}
-      <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" | safeHTML }}" />
+      <meta property="article:published_time" content="{{ .Date.Format $pub_format | safeHTML }}" />
     {{ end }}
     {{ if not .Lastmod.IsZero }}<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}" />{{ end }}
   {{ else if not .Lastmod.IsZero }}

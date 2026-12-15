@@ -13,7 +13,7 @@
     "query-input": "required name=search_term_string"
   },
   {{end -}}
-  "publisher": {"@id": {{ printf "%s#person" site.BaseURL }}},
+  {{ if site.GetPage "/authors/admin" }}"publisher": {"@id": {{ printf "%s#person" site.BaseURL }}},{{ end }}
   "url": {{ site.BaseURL }}
 }
 </script>
