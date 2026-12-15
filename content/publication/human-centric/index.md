@@ -23,6 +23,8 @@ abstract: "This paper introduces a novel human-centric approach to robotic contr
 
 # Summary. An optional shortened abstract.
 summary: "A human-centric approach to designing robotic control interfaces presented at IEEE SMC in Kowloon, Hong Kong, emphasizing natural interaction patterns and improved user experience."
+# Search-result snippet (meta description), max ~160 characters; the summary above stays the visible text.
+description: "A human-centric approach to robotic control interfaces, presented at IEEE SMC in Kowloon, Hong Kong, focused on natural interaction and user experience."
 
 tags:
   - Robotics

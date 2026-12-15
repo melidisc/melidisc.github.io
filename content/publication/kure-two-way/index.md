@@ -23,6 +23,8 @@ abstract: "This paper presents KURE as a two-way adaptive system that facilitate
 
 # Summary. An optional shortened abstract.
 summary: "A novel two-way adaptive system for intuitive robot control presented at IEEE RO-MAN Workshop in New York, featuring mutual adaptation between human and machine."
+# Search-result snippet (meta description), max ~160 characters; the summary above stays the visible text.
+description: "A two-way adaptive system for intuitive robot control, presented at an IEEE RO-MAN workshop in New York, with mutual adaptation between human and machine."
 
 tags:
   - Robotics

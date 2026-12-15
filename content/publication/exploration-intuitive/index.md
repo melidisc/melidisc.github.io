@@ -23,6 +23,8 @@ abstract: "This paper explores the application of self-organisation principles t
 
 # Summary. An optional shortened abstract.
 summary: "Research on self-organizing intuitive interfaces for robot control presented at ALIA 2014 in Bangor, Wales, demonstrating how adaptive interfaces can emerge from user interaction patterns."
+# Search-result snippet (meta description), max ~160 characters; the summary above stays the visible text.
+description: "Self-organising intuitive interfaces for robot control, presented at ALIA 2014 in Bangor, Wales: adaptive interfaces that emerge from user interaction."
 
 tags:
   - Robotics
