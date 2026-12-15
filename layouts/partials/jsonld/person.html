@@ -1,0 +1,37 @@
+{{/* Person: the site's author, built only from content/authors/admin/_index.md
+     (name, role, profile links, education, portrait). Emitted once, on the home page. */}}
+{{- $author := site.GetPage "/authors/admin" -}}
+{{- with $author -}}
+{{- $name := .Title -}}
+{{- $suffix := "" -}}
+{{- if strings.HasSuffix $name ", PhD" -}}
+  {{- $name = strings.TrimSuffix ", PhD" $name -}}
+  {{- $suffix = "PhD" -}}
+{{- end -}}
+{{- $sameAs := slice -}}
+{{- range .Params.profiles -}}
+  {{- if and (ne .icon "envelope") (strings.HasPrefix .link "https://") }}{{ $sameAs = $sameAs | append .link }}{{ end -}}
+{{- end -}}
+{{- $schools := slice -}}
+{{- range .Params.education -}}
+  {{- with .institution }}{{ $schools = $schools | append (dict "@type" "CollegeOrUniversity" "name" .) }}{{ end -}}
+{{- end -}}
+{{- $image := "" -}}
+{{- with (.Resources.ByType "image").GetMatch "*avatar*" -}}
+  {{- $image = (.Fill "320x320 Center webp q80").Permalink -}}{{/* Same variant as b/avatar.html: no extra image. */}}
+{{- end -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ printf "%s#person" site.BaseURL }},
+  "name": {{ $name }},
+  {{ with $suffix }}"honorificSuffix": {{ . }},{{ end }}
+  {{ with .Params.role }}"jobTitle": {{ . }},{{ end }}
+  {{ with $image }}"image": {{ . }},{{ end }}
+  {{ with $schools }}"alumniOf": {{ . | jsonify | safeJS }},{{ end }}
+  {{ with $sameAs }}"sameAs": {{ . | jsonify | safeJS }},{{ end }}
+  "url": {{ site.BaseURL }}
+}
+</script>
+{{- end -}}

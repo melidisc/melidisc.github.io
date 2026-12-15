@@ -1,5 +1,6 @@
 ---
 title: Professional Experience
+description: "Work history of Christos Melidis, PhD: industry and academic roles."
 type: landing
 private: true
 build:

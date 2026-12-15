@@ -24,6 +24,8 @@ abstract: "This paper presents a novel approach to human-robot control inspired 
 
 # Summary. An optional shortened abstract.
 summary: "An architectural framework for integrating autonomous adaptive dynamic behaviors in mobile robots, published in Cognitive Processing journal, focusing on intuitive control and reduced cognitive load for operators."
+# Search-result snippet (meta description), max ~160 characters; the summary above stays the visible text.
+description: "An architecture for adaptive dynamic behaviour in mobile robots (Cognitive Processing): intuitive control with reduced cognitive load for operators."
 
 tags:
   - Robotics

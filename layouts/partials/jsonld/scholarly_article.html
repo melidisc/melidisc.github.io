@@ -1,0 +1,39 @@
+{{/* ScholarlyArticle for one publication, built only from its front matter.
+     Authors are the listed authors (the site's author is linked to the Person @id);
+     the venue is the journal (isPartOf Periodical) for journal articles; the date is the
+     publication year only, because the front matter stores 1 January as a placeholder.
+     No publisher: the site's business did not publish these papers. */}}
+{{- $page := .page -}}
+{{- $summary := .summary -}}
+{{- $me := "" -}}
+{{- with site.GetPage "/authors/admin" }}{{ $me = strings.TrimSuffix ", PhD" .Title }}{{ end -}}
+{{- $featured_image := ($page.Resources.ByType "image").GetMatch "*featured*" -}}
+{{- $authors := slice -}}
+{{- range $page.Params.authors -}}
+  {{- if and $me (eq . $me) -}}
+    {{- $authors = $authors | append (dict "@type" "Person" "@id" (printf "%s#person" site.BaseURL) "name" .) -}}
+  {{- else -}}
+    {{- $authors = $authors | append (dict "@type" "Person" "name" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- $journal := in ($page.Params.publication_types | default slice) "article-journal" -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ $page.Permalink }}
+  },
+  "headline": {{ $page.Title }},
+  "name": {{ $page.Title }},
+  {{ with $featured_image }}"image": [{{ .Permalink }}],{{ end }}
+  {{ with $authors }}"author": {{ . | jsonify | safeJS }},{{ end }}
+  {{ if not $page.Date.IsZero }}"datePublished": {{ $page.Date.Format "2006" }},{{ end }}
+  {{ if and $journal $page.Params.publication }}"isPartOf": {"@type": "Periodical", "name": {{ $page.Params.publication }}},{{ end }}
+  {{ with $page.Params.doi }}"sameAs": {{ printf "https://doi.org/%s" . }},{{ end }}
+  {{ with $page.Params.tags }}"keywords": {{ delimit . ", " }},{{ end }}
+  "url": {{ $page.Permalink }},
+  "description": {{ $summary }}
+}
+</script>
