@@ -1,0 +1,51 @@
+{{/* Hugo Blox: Biography 3 (project override, design V1).
+     Page header for About and Credentials: small portrait beside the name
+     (the photo stays secondary), role, biography, CV and call buttons, profile
+     links, and a side card with interests and education. */}}
+{{/* License: https://github.com/HugoBlox/hugo-blox-builder/blob/main/LICENSE.md */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $author := $block.content.username | default "admin" }}
+{{ $person_page := site.GetPage (printf "/authors/%s" $author) }}
+{{ if not $person_page }}{{ errorf "Could not find an author page for `%s`" $author }}{{ end }}
+{{ $person := $person_page.Params }}
+{{ $labels := dict "envelope" "Email" "linkedin" "LinkedIn" "github" "GitHub" "x-twitter" "X (Twitter)" "orcid" "ORCID" "academic-cap" "Academia.edu" }}
+<div class="bio">
+  <div class="wrap">
+    <div>
+      <div class="bio-top">
+        {{ partial "b/avatar.html" (dict "size" 128 "class" "avatar") }}
+        <div>
+          <p class="path">{{ $page.Title }}</p>
+          <h1>{{ $person_page.Title }}</h1>
+          {{ with $person.role }}<p class="role">{{ . | markdownify }}</p>{{ end }}
+        </div>
+      </div>
+      {{ with ($block.content.text | emojify | $page.RenderString) | default $person_page.Content }}
+      <div class="md">{{ . }}</div>
+      {{ end }}
+      <div class="actions">
+        <a class="btn bio-book" href="mailto:christos@neuralithmics.com">Book a Discovery Call →</a>
+        {{ with $block.content.button }}<a class="btn alt" href="{{ .url }}">{{ .text }}</a>{{ end }}
+      </div>
+      <ul class="profiles" aria-label="Profiles">
+        {{ range $person.profiles }}
+        {{ $link := .url | default .link }}
+        <li><a href="{{ $link | safeURL }}" aria-label="{{ index $labels .icon | default .icon }}" title="{{ index $labels .icon | default .icon }}"{{ if hasPrefix $link "http" }} rel="noopener"{{ end }}>
+          {{ partial "functions/get_icon" (dict "name" .icon "attributes" "aria-hidden=\"true\"") }}
+        </a></li>
+        {{ end }}
+      </ul>
+    </div>
+    <aside class="bio-side" aria-label="Interests and education">
+      {{ with $person.interests }}
+      <h2>{{ i18n "interests" }}</h2>
+      <ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+      {{ end }}
+      {{ with $person.education }}
+      <h2>Education</h2>
+      <ul class="edu">{{ range . }}<li>{{ .area }}<small>{{ .institution }}</small></li>{{ end }}</ul>
+      {{ end }}
+    </aside>
+  </div>
+</div>

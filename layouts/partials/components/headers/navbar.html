@@ -1,0 +1,45 @@
+{{/* Project override of the Hugo Blox navbar: design V1 (B layout, C visuals).
+     Desktop: brand, menu links, search, "Book a call" button.
+     Phone: brand, search, and a native <details> "Menu" that works without JavaScript. */}}
+{{ $current := .RelPermalink }}
+{{ $show_search := site.Params.header.navbar.show_search | default false }}
+{{ $btn := site.Params.header.navbar.button }}
+<header id="site-header" class="top" data-pagefind-ignore="all">
+  <div class="wrap">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" title="{{ site.Title }}">{{ partial "b/mark.html" . }}<span>Neuralithmics</span></a>
+    <div class="hdr-right">
+      <nav class="links" aria-label="Main">
+        {{ range site.Menus.main }}
+          {{ $url := .URL | relLangURL }}
+          <a href="{{ $url }}"{{ if or (eq $url $current) (and (ne $url "/") (hasPrefix $current $url)) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+        {{ if $btn.enable }}<a class="btn" href="{{ $btn.url }}">{{ $btn.text }}</a>{{ end }}
+      </nav>
+      {{ if $show_search }}
+      <button id="search_toggle" class="iconbtn" type="button" aria-label="Search this site" aria-controls="search">{{ partial "b/icon.html" "search" }}</button>
+      {{ end }}
+      <details class="menu">
+        <summary aria-label="Menu">Menu</summary>
+        <div class="menu-panel">
+          {{ range site.Menus.main }}
+            {{ $url := .URL | relLangURL }}
+            <a href="{{ $url }}"{{ if or (eq $url $current) (and (ne $url "/") (hasPrefix $current $url)) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+          {{ end }}
+          <a href="/work/">Work</a>
+          <a href="/publication/">Publications</a>
+          {{ if $btn.enable }}<a href="{{ $btn.url }}">{{ $btn.text }}</a>{{ end }}
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+/* Phone menu: close when keyboard focus leaves it, on Escape (focus returns to "Menu"), or on a click outside. Without JS the native <details> still opens and closes. */
+(function(){var d=document.querySelector('details.menu');if(!d)return;var s=d.querySelector('summary');
+d.addEventListener('focusout',function(e){if(d.open&&e.relatedTarget&&!d.contains(e.relatedTarget))d.open=false;});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus();}});
+document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});})();
+</script>
+{{ if $show_search }}
+<div id="search" class="hidden p-3"></div>
+{{ end }}

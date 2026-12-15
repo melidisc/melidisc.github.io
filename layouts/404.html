@@ -1,0 +1,17 @@
+{{/* 404 page (project override, design V1). */}}
+{{- define "main" -}}
+<article class="article">
+  <div class="wrap narrow">
+    <p class="path">404</p>
+    <h1>{{ i18n "page_not_found" }}</h1>
+    <div class="md" style="margin-top:18px"><p>{{ i18n "404_recommendations" }}</p></div>
+    <ul class="chips" style="margin-top:12px">
+      {{ range site.Menus.main }}<li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>{{ end }}
+      <li><a href="/work/">Work &amp; Results</a></li>
+      <li><a href="/publication/">Publications &amp; Patents</a></li>
+      <li><a href="/">Home</a></li>
+    </ul>
+  </div>
+</article>
+{{ partial "b/cta.html" . }}
+{{- end -}}

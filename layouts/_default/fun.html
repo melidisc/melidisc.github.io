@@ -1,0 +1,41 @@
+{{/* "Fun" page (design V2): side projects published on GitHub.
+     Used by content/fun.md (layout: fun). Entries are data in that file's front
+     matter (`projects:`), so a new project is a new list item, not new markup.
+     name, description, demo, repo, image and alt are required (the build fails
+     with a message naming the entry and field); note is optional.
+     Reuses V1 styles: page header (.phead), card (.card), buttons (.btn, .btn.alt).
+     Text and buttons come first in the source (so on phones the buttons sit above
+     the screenshot); on desktop the grid puts the screenshot in the left column. */}}
+{{ define "main" }}
+<div class="phead">
+  <div class="wrap narrow">
+    {{ with .Params.label }}<p class="path">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.intro }}<div class="md"><p>{{ . }}</p></div>{{ end }}
+  </div>
+</div>
+<div class="blk">
+  <div class="wrap narrow">
+    <ul class="projects" role="list">
+      {{ range $i, $p := .Params.projects }}
+      {{ range slice "name" "description" "demo" "repo" "image" "alt" }}{{ if not (index $p .) }}{{ errorf "content/fun.md: project %d is missing %q" (add $i 1) . }}{{ end }}{{ end }}
+      <li class="card proj">
+        <div class="proj-body">
+          <h2>{{ .name }}</h2>
+          <p>{{ .description }}</p>
+          {{ with .note }}<p>{{ . }}</p>{{ end }}
+          <div class="actions">
+            <a class="btn" href="{{ .demo }}">Live demo →</a>
+            <a class="btn alt" href="{{ .repo }}">Code on GitHub →</a>
+          </div>
+        </div>
+        {{ with resources.Get $p.image }}
+          {{ $img := .Resize "720x webp q75" }}
+          <figure class="proj-shot"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $p.alt }}" decoding="async"></figure>
+        {{ else }}{{ errorf "content/fun.md: image %q not found under assets/" $p.image }}{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</div>
+{{ end }}

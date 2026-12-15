@@ -1,24 +1,38 @@
-{{/* Hugo Blox: Markdown */}}
-{{/* Documentation: https://hugoblox.com/blocks/ */}}
+{{/* Hugo Blox: Markdown (project override, design V1: B layout + C visuals). */}}
 {{/* License: https://github.com/HugoBlox/hugo-blox-builder/blob/main/LICENSE.md */}}
-
-{{/* Project override: render the block title as <h2> rather than upstream's
-     plain <div>, so each section has a real heading under the page's single
-     <h1> (see layouts/partials/landing_page.html). Visual styling is
-     untouched since our CSS targets the utility classes, not the tag. */}}
-
-{{/* Initialise */}}
+{{/* - `css_class: header-section` renders the page header: subtitle as a small
+       label, title as the page's visible <h1>, text as the lead paragraph.
+     - Any other block: an <h2> section head (dark node + title + optional
+       subtitle) and the text in a readable column (`.md`).
+     - Optional `design.icon` (see partials/b/icon.html) shows a line icon in the head.
+     - A block with a title but no text is a sub-heading for the blocks below it. */}}
 {{ $page := .wcPage }}
 {{ $block := .wcBlock }}
 {{ $title := $block.content.title | emojify | $page.RenderString }}
+{{ $subtitle := $block.content.subtitle | default "" }}
 {{ $text := $block.content.text | emojify | $page.RenderString | safeHTML }}
+{{ $cls := $block.design.css_class | default "" }}
+{{ $wide := or $block.design.wide (in $cls "svc-card") }}
 
-<div class="flex flex-col items-center max-w-prose mx-auto gap-3 justify-center px-6">
-
-  <h2 class="mb-6 text-3xl font-bold text-gray-900 dark:text-white">
-    {{ $title }}
-  </h2>
-
-  {{/* We use DIV rather than P to support `prose` class and multiple paragraphs */}}
-  {{ with $text }}<div class="prose prose-slate lg:prose-xl dark:prose-invert max-w-prose">{{ . }}</div>{{ end }}
+{{ if in $cls "header-section" }}
+<div class="phead">
+  <div class="wrap{{ if not $wide }} narrow{{ end }}">
+    {{ with $subtitle }}<p class="path">{{ . | markdownify }}</p>{{ end }}
+    <h1>{{ $title }}</h1>
+    {{ with $text }}<div class="md">{{ . }}</div>{{ end }}
+  </div>
 </div>
+{{ else }}
+<div class="blk{{ if and $title (not $block.content.text) }} sub{{ end }}{{ if in $cls "experience-card" }} xp{{ end }}{{ if in $cls "current-role" }} xp{{ end }}{{ if in $cls "academic-card" }} xp{{ end }}">
+  <div class="wrap{{ if not $wide }} narrow{{ end }}">
+    {{ with $title }}
+    <div class="sh">
+      {{ with $block.design.icon }}<span class="ico">{{ partial "b/icon.html" . }}</span>{{ else }}<span class="node" aria-hidden="true"></span>{{ end }}
+      <h2>{{ . }}</h2>
+      {{ with $subtitle }}<span class="k">{{ . | markdownify }}</span>{{ end }}
+    </div>
+    {{ end }}
+    {{ with $text }}<div class="md{{ if $wide }} wide{{ end }}">{{ . }}</div>{{ end }}
+  </div>
+</div>
+{{ end }}

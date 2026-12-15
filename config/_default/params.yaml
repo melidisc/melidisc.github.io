@@ -34,13 +34,13 @@ header:
     blox: "navbar"
     fixed_to_top: true
     show_search: true
-    show_theme_chooser: true
+    show_theme_chooser: false
     logo:
       filename: "mark.svg"
       text: "Christos Melidis, PhD"
     button:
       enable: true
-      text: "Book a Call"
+      text: "Book a call"
       url: "mailto:christos@neuralithmics.com"
 
 # Site footer

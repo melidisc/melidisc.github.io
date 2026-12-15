@@ -1,0 +1,41 @@
+{{/* Publication page (project override, design V1: B layout + C visuals). */}}
+{{ define "main" }}
+{{ $type_display := "" }}
+{{ with .Params.publication_types }}{{ $t := index . 0 }}{{ $type_display = i18n (printf "pub_%s" (replace $t "-" "_")) | default (title $t) }}{{ end }}
+<article class="article">
+  <div class="wrap narrow">
+    <a class="back" data-pagefind-ignore href="/publication/">← All publications</a>
+    <p class="path">{{ i18n "publication" | default "Publication" }}{{ with $type_display }} · {{ . }}{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      {{ if not .Params.hide_date }}<span><b>{{ .Date.Format "2006" }}</b></span>{{ end }}
+      {{ with .GetTerms "authors" }}<span>{{ range $i, $a := . }}{{ if $i }}, {{ end }}{{ $a.Title }}{{ end }}</span>{{ end }}
+      {{ with .Params.publication }}<span>{{ . | markdownify }}</span>{{ end }}
+    </p>
+    {{ $has_links := partial "functions/has_attachments" . }}
+    {{ if or .Params.doi $has_links }}
+    <div class="actions page-links">
+      {{ with .Params.doi }}<a href="https://doi.org/{{ . }}" rel="noopener">DOI: {{ . }}</a>{{ end }}
+      {{ if $has_links }}{{ partial "page_links" (dict "page" . "is_list" 0) }}{{ end }}
+    </div>
+    {{ end }}
+  </div>
+</article>
+<div class="blk"><div class="wrap narrow">
+  {{ with .Params.abstract }}
+  <div class="sh"><span class="node" aria-hidden="true"></span><h2>{{ i18n "abstract" }}</h2></div>
+  <div class="md bio-card">{{ . | markdownify }}</div>
+  {{ end }}
+  {{ with .Content }}<div class="md" style="margin-top:24px">{{ . }}</div>{{ end }}
+  <dl class="facts" style="margin-top:32px">
+    {{ with $type_display }}<dt>{{ i18n "publication_type" }}</dt><dd>{{ range first 1 ($.GetTerms "publication_types") }}<a href="{{ .RelPermalink }}">{{ $type_display }}</a>{{ end }}</dd>{{ end }}
+    {{ with .Params.publication }}<dt>{{ i18n "publication" }}</dt><dd>{{ . | markdownify }}</dd>{{ end }}
+    {{ with .Params.doi }}<dt>DOI</dt><dd><a href="https://doi.org/{{ . }}" rel="noopener">{{ . }}</a></dd>{{ end }}
+  </dl>
+  {{ with .GetTerms "tags" }}
+  <div class="sh" style="margin-top:36px"><span class="node" aria-hidden="true"></span><h2 style="font-size:24px">Topics</h2></div>
+  <ul class="chips" style="margin-top:14px">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+  {{ end }}
+</div></div>
+{{ partial "b/cta.html" . }}
+{{ end }}
