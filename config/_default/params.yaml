@@ -17,6 +17,10 @@ marketing:
     description: 'AI and machine learning consultant with 10+ years experience, 2 US patents, and systems serving millions. Builds agentic AI, LLM apps, and RAG.'
     twitter: 'ChristosMelidis'
     image: 'images/site-thumbnail.png'
+    # Alt text for the share image above (og:image:alt, twitter:image:alt).
+    image_alt: 'Neuralithmics logo: half a brain drawn as a network of connected nodes'
+    # Short brand added to page titles ("About | Christos Melidis, PhD") when the result fits in 60 characters.
+    brand: 'Christos Melidis, PhD'
   analytics:
     google_analytics: 'G-NGL4GN680W'
     baidu_tongji: ''
